@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1205" viewBox="0 0 780 1205">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#222222"/>
+    </marker>
+    <style>
+      .shape    { fill:#eef5ff; stroke:#244a7c; stroke-width:2; }
+      .decision { fill:#fff4d6; stroke:#9a6b00; stroke-width:2; }
+      .term     { fill:#e6f7e9; stroke:#1f7a35; stroke-width:2; }
+      .io       { fill:#f3e9ff; stroke:#6b3fa0; stroke-width:2; }
+      .err      { fill:#ffecec; stroke:#a11a1a; stroke-width:2; }
+      .text     { font-family:'Segoe UI',Arial,sans-serif; font-size:13px; fill:#111111; text-anchor:middle; }
+      .lbl      { font-family:Arial,sans-serif; font-size:12px; fill:#333333; }
+      .flow     { stroke:#222222; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .legend   { font-family:Arial,sans-serif; font-size:12px; fill:#333333; }
+    </style>
+  </defs>
+
+  <!-- Заголовок -->
+  <text x="390" y="14" class="legend" style="font-size:14px;font-weight:bold">Блок-схема алгоритма. Вариант 15 — транспонирование матрицы (ГОСТ 19.701-90)</text>
+
+  <!-- 1. Начало -->
+  <rect x="310" y="20" width="100" height="40" rx="18" class="term"/>
+  <text x="360" y="45" class="text">Начало</text>
+
+  <!-- 2. Ввод -->
+  <polygon points="255,90 485,90 465,134 235,134" class="io"/>
+  <text x="360" y="117" class="text">Аргумент: имя файла matrix.txt</text>
+
+  <!-- 3. Вызов функции проверки файла -->
+  <rect x="245" y="160" width="230" height="44" class="shape"/>
+  <line x1="260" y1="160" x2="260" y2="204" class="shape"/>
+  <line x1="460" y1="160" x2="460" y2="204" class="shape"/>
+  <text x="355" y="187" class="text">validate_input_file()</text>
+
+  <!-- 4. Решение: файл -->
+  <polygon points="360,214 490,250 360,286 230,250" class="decision"/>
+  <text x="360" y="254" class="text">Файл есть и не пуст?</text>
+
+  <!-- 5. Подготовка -->
+  <polygon points="290,315 430,315 450,337 430,359 290,359 270,337" class="shape"/>
+  <text x="360" y="342" class="text">rows=0, cols=0, matrix[]</text>
+
+  <!-- 6. Решение: есть строка -->
+  <polygon points="360,369 490,405 360,441 230,405" class="decision"/>
+  <text x="360" y="409" class="text">Есть следующая строка?</text>
+
+  <!-- 7. Процесс: разбор строки -->
+  <rect x="255" y="475" width="210" height="44" class="shape"/>
+  <text x="360" y="502" class="text">Разбить строку на поля</text>
+
+  <!-- 8. Решение: целые числа -->
+  <polygon points="360,529 490,565 360,601 230,565" class="decision"/>
+  <text x="360" y="569" class="text">Все поля — целые?</text>
+
+  <!-- 9. Решение: прямоугольность -->
+  <polygon points="360,629 490,665 360,701 230,665" class="decision"/>
+  <text x="360" y="669" class="text">Число полей = cols?</text>
+
+  <!-- 10. Процесс: запись в массив -->
+  <rect x="250" y="745" width="220" height="44" class="shape"/>
+  <text x="360" y="772" class="text">matrix[] += поля строки</text>
+
+  <!-- 11. Соединитель -->
+  <circle cx="360" cy="830" r="18" class="shape"/>
+  <text x="360" y="836" class="text">A</text>
+
+  <!-- 12. Вызов транспонирования -->
+  <rect x="220" y="885" width="280" height="44" class="shape"/>
+  <line x1="235" y1="885" x2="235" y2="929" class="shape"/>
+  <line x1="485" y1="885" x2="485" y2="929" class="shape"/>
+  <text x="360" y="912" class="text">transpose_matrix(): T[j,i] = M[i,j]</text>
+
+  <!-- 13. Вызов вывода -->
+  <rect x="220" y="965" width="280" height="44" class="shape"/>
+  <line x1="235" y1="965" x2="235" y2="1009" class="shape"/>
+  <line x1="485" y1="965" x2="485" y2="1009" class="shape"/>
+  <text x="360" y="992" class="text">print_matrix(): экран + файл .transposed.</text>
+
+  <!-- 14. Конец -->
+  <rect x="310" y="1045" width="100" height="40" rx="18" class="term"/>
+  <text x="360" y="1070" class="text">Конец</text>
+
+  <!-- Ошибка -->
+  <rect x="560" y="560" width="170" height="60" rx="12" class="err"/>
+  <text x="645" y="588" class="text">Ошибка: сообщение</text>
+  <text x="645" y="608" class="text">и справка, код 1</text>
+
+  <!-- Линии потока -->
+  <line x1="360" y1="60"  x2="360" y2="90"  class="flow"/>
+  <line x1="360" y1="134" x2="360" y2="160" class="flow"/>
+  <line x1="360" y1="204" x2="360" y2="214" class="flow"/>
+
+  <line x1="360" y1="286" x2="360" y2="315" class="flow"/>
+  <text x="372" y="304" class="lbl">да</text>
+  <polyline points="490,250 645,250 645,560" class="flow"/>
+  <text x="500" y="243" class="lbl">нет</text>
+
+  <line x1="360" y1="359" x2="360" y2="369" class="flow"/>
+
+  <line x1="360" y1="441" x2="360" y2="475" class="flow"/>
+  <text x="372" y="462" class="lbl">да</text>
+  <polyline points="230,405 150,405 150,885 220,885" class="flow"/>
+  <text x="160" y="397" class="lbl">нет — транспонировать</text>
+
+  <line x1="360" y1="519" x2="360" y2="529" class="flow"/>
+
+  <line x1="360" y1="601" x2="360" y2="629" class="flow"/>
+  <text x="372" y="618" class="lbl">да</text>
+  <polyline points="490,565 560,565 560,590" class="flow"/>
+  <text x="500" y="558" class="lbl">нет</text>
+
+  <line x1="360" y1="701" x2="360" y2="745" class="flow"/>
+  <text x="372" y="726" class="lbl">да</text>
+  <polyline points="490,665 560,665 560,608" class="flow"/>
+  <text x="500" y="658" class="lbl">нет</text>
+
+  <line x1="360" y1="789" x2="360" y2="812" class="flow"/>
+
+  <!-- Возврат к чтению следующей строки -->
+  <polyline points="342,830 190,830 190,405 230,405" class="flow"/>
+  <text x="240" y="823" class="lbl">повтор цикла</text>
+
+  <line x1="360" y1="848" x2="360" y2="885" class="flow"/>
+  <line x1="360" y1="929" x2="360" y2="965" class="flow"/>
+  <line x1="360" y1="1009" x2="360" y2="1045" class="flow"/>
+
+  <!-- Условные обозначения -->
+  <rect x="40" y="1080" width="370" height="115" fill="#ffffff" stroke="#888888"/>
+  <text x="50" y="1098" class="legend" style="font-weight:bold">Условные обозначения (ГОСТ 19.701-90):</text>
+  <text x="50" y="1115" class="legend">Скруглённый прямоугольник — начало / конец</text>
+  <text x="50" y="1129" class="legend">Параллелограмм — ввод / вывод данных</text>
+  <text x="50" y="1143" class="legend">Прямоугольник — процесс; с двойными линиями — вызов функции</text>
+  <text x="50" y="1157" class="legend">Ромб — решение; шестиугольник — подготовка; окружность — соединитель</text>
+  <text x="50" y="1171" class="legend">Стрелка — линия потока; надписи «да / нет» — выходы из ромба</text>
+</svg>
