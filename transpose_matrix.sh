@@ -83,9 +83,9 @@ done < "$file"
 dir=${file%/*}; base=${file##*/}
 [ "$dir" = "$file" ] && dir=''
 if [[ $base == *.* ]]; then
-    out="$dir/${base%.*}.transposed.${base##*.}"
+    out="${dir:+$dir/}${base%.*}.transposed.${base##*.}"
 else
-    out="$dir/$base.transposed"
+    out="${dir:+$dir/}$base.transposed"
 fi
 
 # 4. Показываем исходную матрицу
