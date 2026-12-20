@@ -123,6 +123,13 @@ matrix_case 'файл без расширения' '1 2\n3 4' 'matrix' '1 3' '2 
 matrix_case 'файл с CRLF' '1 2\r\n3 4\r\n' 'crlf.txt' '1 3' '2 4'
 
 printf '\n'
+printf '1 2\n3 4\n' > "$TMP/dashy.txt"
+out=$(bash "$SCRIPT" -- "$TMP/dashy.txt" 2>&1); rc=$?
+if (( rc == 0 )) && [[ -f "$TMP/dashy.transposed.txt" ]]; then
+    report 'разделитель -- перед именем файла' ok
+else
+    report 'разделитель -- перед именем файла' fail "код=$rc: $out"
+fi
 printf '%s%s%s\n' "$FG_CYAN" '=== Итог ===' "$NOCOLOR"
 printf 'Пройдено: %d, провалено: %d\n' "$pass" "$fail"
 
