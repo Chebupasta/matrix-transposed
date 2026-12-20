@@ -105,6 +105,14 @@ expect_error 'пустой файл' "$TMP/empty.txt"
 printf '1 2\n\n3 4\n' > "$TMP/blank.txt"
 expect_error 'пустая строка внутри матрицы' "$TMP/blank.txt"
 
+# Строка из пробелов: $line не пуст, но read -ra даёт пустой массив.
+printf '   \n' > "$TMP/spaces.txt"
+expect_error 'строка из одних пробелов' "$TMP/spaces.txt"
+
+# Пробельная строка между двумя нормальными строками матрицы.
+printf '1 2\n   \n3 4\n' > "$TMP/spaces_between.txt"
+expect_error 'пробельная строка между строками матрицы' "$TMP/spaces_between.txt"
+
 printf '1 x\n2 3\n' > "$TMP/notint.txt"
 expect_error 'нечисловое значение' "$TMP/notint.txt"
 
